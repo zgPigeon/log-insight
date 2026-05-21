@@ -1,0 +1,8 @@
+127.0.0.1 - - [07/May/2026:10:00:01 +0800] "GET / HTTP/1.1" 200 512
+127.0.0.1 - - [07/May/2026:10:00:03 +0800] "GET /assets/app.css HTTP/1.1" 200 2048
+10.0.0.7 - - [07/May/2026:10:00:05 +0800] "POST /api/login HTTP/1.1" 401 128
+10.0.0.8 - - [07/May/2026:10:00:06 +0800] "GET /api/orders HTTP/1.1" 200 4096
+10.0.0.7 - - [07/May/2026:10:00:07 +0800] "GET /missing HTTP/1.1" 404 64
+10.0.0.9 - - [07/May/2026:10:00:09 +0800] "GET /api/orders HTTP/1.1" 500 32
+worker-2 ERROR failed to refresh cache
+10.0.0.8 - - [07/May/2026:10:00:12 +0800] "GET /api/orders HTTP/1.1" 200 4096

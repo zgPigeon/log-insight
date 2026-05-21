@@ -1,0 +1,9 @@
+build/
+build-ninja/
+out/
+.vs/
+.cache/
+*.user
+*.suo
+*.obj
+*.exe
