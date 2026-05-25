@@ -18,12 +18,19 @@ else()
   FetchContent_MakeAvailable(CLI11)
 endif()
 
-add_executable(log-insight src/main.cpp src/LogAnalyzer.cpp)
+add_library(log-insight-core src/LogAnalyzer.cpp)
+target_compile_features(log-insight-core PUBLIC cxx_std_17)
+target_include_directories(log-insight-core PUBLIC include)
+
+add_executable(log-insight src/main.cpp)
 target_compile_features(log-insight PRIVATE cxx_std_17)
-target_include_directories(log-insight PRIVATE include)
-target_link_libraries(log-insight PRIVATE CLI11::CLI11)
+target_link_libraries(log-insight PRIVATE CLI11::CLI11 log-insight-core)
 
 if(BUILD_TESTING)
+  add_executable(log-insight-unit-tests tests/LogAnalyzerTest.cpp)
+  target_link_libraries(log-insight-unit-tests PRIVATE log-insight-core)
+  add_test(NAME unit-log-analyzer COMMAND log-insight-unit-tests)
+
   add_test(NAME smoke-text
            COMMAND log-insight analyze "${CMAKE_CURRENT_SOURCE_DIR}/samples/access.log"
                    --top 3)
